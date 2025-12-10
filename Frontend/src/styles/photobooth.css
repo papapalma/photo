@@ -1,0 +1,136 @@
+/* Photobooth responsive layout and capture button fixes */
+
+/* Main layout - ensure responsive grid */
+.photobooth-flex {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.photobooth-left {
+  flex: 0 0 200px;
+  min-width: 200px;
+}
+
+.photobooth-center {
+  flex: 1;
+  max-width: calc(100% - 450px);
+  min-width: 300px;
+}
+
+.photobooth-right {
+  flex: 0 0 250px;
+  min-width: 250px;
+}
+
+/* Fixed camera height to prevent overflow */
+.camera-frame {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+/* External capture controls - always accessible */
+.external-capture-controls {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 40; /* keep above camera edges */
+  padding-bottom: 1.25rem; /* extra bottom spacing so nothing is clipped */
+}
+
+/* Remove floating buttons on small screens */
+@media (max-width: 1024px) {
+  .capture-button-container {
+    display: none !important;
+  }
+  
+  .photobooth-flex {
+    flex-direction: column;
+  }
+  
+  .photobooth-left,
+  .photobooth-center,
+  .photobooth-right {
+    flex: 1;
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .camera-frame {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .camera-frame {
+    height: 250px;
+  }
+  
+  .external-capture-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* Ensure template overlay is semi-transparent */
+.template-guide-overlay {
+  background-color: rgba(168, 85, 247, 0.1);
+  border: 2px dashed rgba(168, 85, 247, 0.7);
+}
+
+/* Wrap filter buttons so they don't overflow and remain accessible */
+.external-capture-controls .filters, .external-capture-controls .flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* Make sure captured preview images are contained and visible */
+.camera-frame img, .camera-frame video {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Make action icons visible on touch devices (pointer:coarse) */
+@media (pointer: coarse) {
+  .photo-actions {
+    opacity: 1 !important;
+  }
+}
+
+/* Focus styling for preview panel when focused */
+.photo-preview-focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  border-radius: 8px;
+}
+
+/* Progress bar styles */
+.progress-indicator {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 1rem;
+  color: white;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Button hover effects */
+.capture-button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}

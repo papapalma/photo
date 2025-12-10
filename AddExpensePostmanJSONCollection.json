@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Add Expense (JSON) - Test",
+    "_postman_id": "add-expense-json-001",
+    "description": "Single request collection to POST an expense using raw JSON. Set `baseUrl` and `authToken` collection variables before sending.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "authToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create Expense (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}", "type": "text" },
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"date\": \"2025-11-15\",\n  \"category\": \"supplies\",\n  \"description\": \"Office markers and notebooks\",\n  \"vendor\": \"Office Supplies Co.\",\n  \"amount\": 150.00,\n  \"notes\": \"Purchased for weekly workshop\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "api", "expenses" ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
